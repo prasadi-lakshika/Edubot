@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Login - BrightPath Academy</title>
+  <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='admin.css') }}" />
+</head>
+<body>
+  <div class="admin-page">
+    <div class="admin-auth">
+      <div class="auth-brand">
+        <div class="auth-badge" aria-hidden="true">BP</div>
+        <div>
+          <div class="auth-title">EduBot</div>
+          <div class="auth-subtitle">Admin Portal</div>
+        </div>
+      </div>
+
+      <div class="admin-card">
+        <h2>Sign in</h2>
+        <p class="subtext">Use your admin credentials to manage courses, branches, and FAQs.</p>
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        <ul class="flashes">
+          {% for category, message in messages %}
+            <li class="{{ category }}">{{ message }}</li>
+          {% endfor %}
+        </ul>
+      {% endif %}
+    {% endwith %}
+        <form method="POST" action="{{ url_for('admin_login') }}" class="form">
+          <label class="field">
+            <span>Username</span>
+            <input type="text" id="username" name="username" placeholder="admin" required autofocus />
+          </label>
+          <label class="field">
+            <span>Password</span>
+            <input type="password" id="password" name="password" placeholder="••••••••" required />
+          </label>
+          <button type="submit" class="btn btn-primary">Login</button>
+        </form>
+      </div>
+
+      <div class="auth-footer">
+        <a href="/" class="link">Back to chatbot</a>
+        <span class="dot" aria-hidden="true">•</span>
+        <span class="muted">Local demo</span>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

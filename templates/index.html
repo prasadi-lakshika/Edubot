@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>EduBot — Education Chatbot</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+</head>
+<body>
+  <div class="chat-app">
+    <div class="chat-shell">
+      <aside class="chat-sidebar" aria-label="Chat info">
+        <div class="brand">
+          <div class="brand-badge" aria-hidden="true">BP</div>
+          <div class="brand-text">
+            <div class="brand-title">BrightPath Academy</div>
+            <div class="brand-subtitle">EduBot</div>
+          </div>
+        </div>
+
+        <div class="sidebar-card">
+          <div class="sidebar-card-title">Try asking</div>
+          <div class="sidebar-suggestions" id="sidebar-suggestions">
+            <button class="chip" type="button">What courses do you offer?</button>
+            <button class="chip" type="button">How to apply?</button>
+            <button class="chip" type="button">Tell me about Software Engineering</button>
+          </div>
+        </div>
+
+        <div class="sidebar-footer">
+          <a class="sidebar-link" href="/admin/login">Admin login</a>
+          <span class="dot" aria-hidden="true">•</span>
+          <span class="muted">Local demo</span>
+        </div>
+      </aside>
+
+      <main class="chat-main">
+        <header class="chat-topbar">
+          <div class="topbar-left">
+            <div class="bot-avatar" aria-hidden="true">🤖</div>
+            <div>
+              <div class="topbar-title">BrightPath Academy</div>
+              <div class="topbar-subtitle" id="connection-state">Online</div>
+            </div>
+          </div>
+          <div class="topbar-right">
+            <button class="ghost" id="theme-toggle" type="button" title="Toggle theme" aria-label="Toggle theme">
+              Theme
+            </button>
+            <button class="ghost" id="clear-chat" type="button" title="Clear chat">Clear</button>
+          </div>
+        </header>
+
+        <section class="chat-body" aria-label="Conversation">
+          <div id="chatlog" class="chatlog" role="log" aria-live="polite"></div>
+        </section>
+
+        <section class="chat-actions" aria-label="Quick replies">
+          <div id="quick-replies" class="quick-replies" aria-label="Suggestions"></div>
+        </section>
+
+        <footer class="chat-composer">
+          <form id="chat-form" class="composer-form" autocomplete="off">
+            <div class="composer-input">
+              <textarea id="msg" rows="1" placeholder="Message EduBot…" aria-label="Message"></textarea>
+              <div class="composer-hint">Enter to send • Shift+Enter for newline</div>
+            </div>
+            <button id="send-btn" class="primary" type="submit">Send</button>
+          </form>
+          <div id="typing-indicator" class="typing-indicator" style="display:none;">
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-dot"></span>
+            <span class="typing-text">EduBot is typing</span>
+          </div>
+        </footer>
+      </main>
+    </div>
+  </div>
+<script>
+const chatlog = document.getElementById("chatlog");
+const typingIndicator = document.getElementById("typing-indicator");
+const msgInput = document.getElementById("msg");
+const quickReplies = document.getElementById("quick-replies");
+const sidebarSuggestions = document.getElementById("sidebar-suggestions");
+const clearBtn = document.getElementById("clear-chat");
+const connectionState = document.getElementById("connection-state");
+const themeToggle = document.getElementById("theme-toggle");
+
+function setTheme(theme) {
+  document.documentElement.dataset.theme = theme;
+  localStorage.setItem("theme", theme);
+  themeToggle.textContent = theme === "light" ? "Dark" : "Light";
+}
+
+const savedTheme = localStorage.getItem("theme");
+if (savedTheme === "light" || savedTheme === "dark") setTheme(savedTheme);
+else setTheme(window.matchMedia && window.matchMedia("(prefers-color-scheme: light)").matches ? "light" : "dark");
+
+function escapeHtml(str) {
+  return String(str)
+    .replaceAll("&", "&amp;")
+    .replaceAll("<", "&lt;")
+    .replaceAll(">", "&gt;")
+    .replaceAll('"', "&quot;")
+    .replaceAll("'", "&#039;");
+}
+
+function scrollToBottom() {
+  chatlog.scrollTop = chatlog.scrollHeight;
+}
+
+function setQuickReplies(items) {
+  quickReplies.innerHTML = "";
+  if (!items || items.length === 0) return;
+
+  const frag = document.createDocumentFragment();
+  items.slice(0, 12).forEach((text) => {
+    const btn = document.createElement("button");
+    btn.type = "button";
+    btn.className = "chip";
+    btn.textContent = text;
+    frag.appendChild(btn);
+  });
+  quickReplies.appendChild(frag);
+}
+
+function addMessage(sender, text) {
+  const messageDiv = document.createElement("div");
+  messageDiv.className = `message ${sender}`;
+
+  const bubble = document.createElement("div");
+  bubble.className = "bubble";
+  bubble.setAttribute("data-sender", sender);
+
+  const meta = document.createElement("div");
+  meta.className = "meta";
+  const timestamp = new Date().toLocaleTimeString([], { hour: "2-digit", minute: "2-digit" });
+  meta.textContent = sender === "user" ? `You • ${timestamp}` : `EduBot • ${timestamp}`;
+
+  const body = document.createElement("div");
+  body.className = "text";
+  body.innerHTML = escapeHtml(text).replaceAll("\n", "<br/>");
+
+  bubble.appendChild(meta);
+  bubble.appendChild(body);
+  messageDiv.appendChild(bubble);
+  chatlog.appendChild(messageDiv);
+  requestAnimationFrame(scrollToBottom);
+}
+
+async function sendMessage(msg) {
+  addMessage("user", msg);
+  typingIndicator.style.display = "block";
+  connectionState.textContent = "Typing…";
+  try {
+    const res = await fetch("/get", {
+      method: "POST",
+      headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+      body: "msg=" + encodeURIComponent(msg)
+    });
+    const data = await res.json();
+    typingIndicator.style.display = "none";
+    addMessage("bot", data.response);
+    setQuickReplies(data.quick_replies || []);
+    connectionState.textContent = "Online";
+  } catch (error) {
+    typingIndicator.style.display = "none";
+    connectionState.textContent = "Offline";
+    addMessage("bot", "Sorry, there was an error. Please try again.");
+  }
+}
+
+document.getElementById("chat-form").onsubmit = function(e) {
+  e.preventDefault();
+  const msg = msgInput.value.trim();
+  if (!msg) return;
+  sendMessage(msg);
+  msgInput.value = "";
+  msgInput.style.height = "auto";
+};
+
+msgInput.addEventListener("keydown", function(e) {
+  if (e.key === "Enter" && !e.shiftKey) {
+    e.preventDefault();
+    document.getElementById("chat-form").dispatchEvent(new Event("submit"));
+  }
+});
+
+quickReplies.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  const text = btn.textContent;
+  sendMessage(text);
+});
+
+sidebarSuggestions.addEventListener("click", function(e) {
+  const btn = e.target.closest("button");
+  if (!btn) return;
+  sendMessage(btn.textContent);
+});
+
+clearBtn.addEventListener("click", function() {
+  chatlog.innerHTML = "";
+  setQuickReplies([
+    "What courses do you offer?",
+    "How to apply?",
+    "Tell me about Software Engineering"
+  ]);
+  msgInput.focus();
+});
+
+themeToggle.addEventListener("click", function() {
+  const current = document.documentElement.dataset.theme || "dark";
+  setTheme(current === "dark" ? "light" : "dark");
+});
+
+// Auto-grow textarea
+msgInput.addEventListener("input", function() {
+  msgInput.style.height = "auto";
+  msgInput.style.height = Math.min(msgInput.scrollHeight, 140) + "px";
+});
+
+// Initial welcome + suggestions
+addMessage("bot", "Hi! I’m EduBot. Ask me about courses, fees, admissions, or branches.");
+setQuickReplies([
+  "What courses do you offer?",
+  "How to apply?",
+  "Course details"
+]);
+</script>
+</body>
+</html>

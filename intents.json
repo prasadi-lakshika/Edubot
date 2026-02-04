@@ -1,0 +1,54 @@
+{
+  "intents": [
+    {
+      "tag": "greeting",
+      "patterns": ["Hi", "Hello", "Hey", "Good morning", "Good evening"],
+      "responses": ["Hello! How can I help you learn today?", "Hi there! Ask me about courses, study tips, or general education topics."]
+    },
+    {
+      "tag": "goodbye",
+      "patterns": ["Bye", "See you later", "Goodbye"],
+      "responses": ["Goodbye! Best of luck with your studies!", "See you! Reach out if you need help again."]
+    },
+    {
+      "tag": "courses_offered",
+      "patterns": ["What courses are available?", "List of programs", "What can I study?", "What programs do you have?"],
+      "responses": ["I can list available programs and share details like duration and fees. Ask: “What courses do you offer?”"]
+    },
+    {
+      "tag": "course_details",
+      "patterns": ["Tell me more about the software engineering course", "What is the duration of digital marketing?", "Is there a certificate for graphic design?"],
+      "responses": ["Please provide the course name for detailed information (e.g., duration, fee, certification)."]
+    },
+    {
+      "tag": "admission_process",
+      "patterns": ["How can I apply?", "What's the admission process?", "Do I need any qualifications to join?"],
+      "responses": ["You can apply online. Requirements depend on the program—tell me the course name and I’ll guide you."]
+    },
+    {
+      "tag": "fees",
+      "patterns": ["How much is the fee?", "What is the cost for courses?", "Are there payment plans available?"],
+      "responses": ["Fees vary by course. Let me know the course you're interested in, and I’ll provide the details."]
+    },
+    {
+      "tag": "career_guidance",
+      "patterns": ["What career can I pursue with IT?", "Help me choose a career", "Which course suits my interests?"],
+      "responses": ["I can help you choose a learning path. Tell me your interests (e.g., math, programming, writing) and your current level."]
+    },
+    {
+      "tag": "location",
+      "patterns": ["Where are you located?", "What is your address?", "Do you have any branches?"],
+      "responses": ["This EduBot demo is online. Use the Admin panel to manage program data."]
+    },
+    {
+      "tag": "contact_info",
+      "patterns": ["How can I contact you?", "Do you have a phone number?", "Email address?"],
+      "responses": ["For this demo, contact details are stored in the database. Admins can update them from the dashboard."]
+    },
+    {
+      "tag": "unknown",
+      "patterns": [],
+      "responses": ["I'm not sure I understand. Can you please rephrase?", "Sorry, I didn't get that. Try asking in a different way."]
+    }
+  ]
+}
