@@ -1,6 +1,8 @@
-# EduBot - AI Chatbot for Education
+# EduBot - AI Chatbot for Learnix Institute
 
-A Flask-based AI chatbot system designed for educational institutions to provide interactive assistance with course inquiries, admissions, and general information.
+EduBot is a Flask-based AI chatbot system developed for **Learnix Institute** to provide interactive assistance with course inquiries, admissions, and general institutional information.
+
+The system helps students and visitors get instant answers while allowing administrators to manage and update institute-related data through a web-based dashboard.
 
 ## Features
 
@@ -54,8 +56,7 @@ A Flask-based AI chatbot system designed for educational institutions to provide
 
 3. **Admin access**
    - Go to `http://127.0.0.1:5000/admin/login`
-   - Username: `admin`
-   - Password: `admin123`
+
 
 ## Project Structure
 
@@ -122,6 +123,13 @@ Default admin credentials (change in production):
 - Enable HTTPS
 - Implement proper authentication
 - Use environment variables for sensitive data
+
+## planned Improvements
+- Password hashing for admin authentication
+- Role-based access control
+- Improved intent classification
+- Session management
+- Cloud deployment (AWS / Render / Railway)
 
 ## License
 
