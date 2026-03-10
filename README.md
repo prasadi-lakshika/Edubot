@@ -146,18 +146,18 @@ For issues or questions:
 ## Screenshots
 
 ### Chatbot Interface
-![Chatbot Interface](screenshots/chatbot-interface.png)
+![Chatbot Interface](Screenshots/chatbot-interface.png)
 
 ### Admin Login
-![Admin Login](screenshots/admin-login.png)
+![Admin Login](Screenshots/admin-login.png)
 
 ### Branch Management
-![Branch Management](screenshots/admin-dashboard-branches.png)
+![Branch Management](Screenshots/admin-dashboard-branches.png)
 
 ### Course Management
-![Course Management](screenshots/admin-dashboard-courses.png)
+![Course Management](Screenshots/admin-dashboard-courses.png)
 
 ### FAQ Management
-![FAQ Management](screenshots/admin-dashboard-faqs.png)
+![FAQ Management](Screenshots/admin-dashboard-faqs.png)
 
 
