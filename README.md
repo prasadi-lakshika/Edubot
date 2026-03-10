@@ -142,3 +142,22 @@ For issues or questions:
 - Ensure all dependencies are installed
 - Verify database connection
 - Test with the provided sample data
+
+## Screenshots
+
+### Chatbot Interface
+![Chatbot Interface](screenshots/chatbot-interface.png)
+
+### Admin Login
+![Admin Login](screenshots/admin-login.png)
+
+### Branch Management
+![Branch Management](screenshots/admin-dashboard-branches.png)
+
+### Course Management
+![Course Management](screenshots/admin-dashboard-courses.png)
+
+### FAQ Management
+![FAQ Management](screenshots/admin-dashboard-faqs.png)
+
+
